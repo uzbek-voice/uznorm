@@ -14,7 +14,7 @@ O'zbek matnini normalizatsiya qilish kutubxonasi: STT, TTS va modellarni baholas
 | So'z → raqam (ITN) | `yigirma besh ming soʻm` → `25 000 soʻm` |
 | WER uchun normalizatsiya | `«O'zbekiston»ga 5ta!` → `oʻzbekistonga beshta` |
 
-Hech qanday tashqi kutubxonaga bog'liq emas. Python 3.9+.
+Hech qanday tashqi kutubxonaga bog'liq emas. Python 3.10+.
 
 ## O'rnatish
 
