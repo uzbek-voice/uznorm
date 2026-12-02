@@ -1,0 +1,44 @@
+[build-system]
+requires = ["hatchling>=1.18"]
+build-backend = "hatchling.build"
+
+[project]
+name = "uznorm"
+version = "0.1.0"
+description = "O'zbek matnini normalizatsiya qilish: apostroflar, kirill-lotin, raqamlar (STT/TTS/WER uchun)"
+readme = "README.md"
+license = "MIT"
+requires-python = ">=3.9"
+authors = [{ name = "uzbek-voice" }]
+keywords = ["uzbek", "text-normalization", "speech-recognition", "asr", "tts", "nlp"]
+classifiers = [
+    "Programming Language :: Python :: 3",
+    "Topic :: Text Processing :: Linguistic",
+    "Topic :: Multimedia :: Sound/Audio :: Speech",
+]
+dependencies = []
+
+[project.optional-dependencies]
+dev = ["pytest>=7", "ruff>=0.5"]
+
+[project.scripts]
+uznorm = "uznorm.cli:main"
+
+[project.urls]
+Homepage = "https://github.com/uzbek-voice/uznorm"
+Issues = "https://github.com/uzbek-voice/uznorm/issues"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/uznorm"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests", "src"]
+addopts = "--doctest-modules"
+
+[tool.ruff]
+line-length = 110
+target-version = "py39"
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I", "B", "UP"]
+ignore = ["E501", "UP006", "UP007", "UP035"]
