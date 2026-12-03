@@ -124,6 +124,12 @@ def decimal_to_words(integer: str, fraction: str, *, style: str = "unicode") -> 
 
 _SPACE_GROUP = r"\d{1,3}(?:[   ]\d{3})+(?!\d)"
 _DOT_GROUP = r"\d{1,3}(?:\.\d{3}){2,}(?!\d)"
+# Raqamdan keyin bo'sh joy bilan yozilgan qo'shimchalar: "5 ta", "8 ga", "94 larga"
+_SPACED_SUFFIXES = (
+    "ta|tadan|tasi|taga|tani|tagacha|tacha"
+    "|ga|gacha|da|dagi|dan|ni|ning"
+    "|lar|larga|largacha|larda|lardagi|lardan|larni|larning"
+)
 _NUM_RE = re.compile(
     r"(?<![\w.,])(?P<sign>[-−](?=\d))?"
     r"(?P<int>" + _SPACE_GROUP + "|" + _DOT_GROUP + r"|\d+)"
@@ -131,9 +137,16 @@ _NUM_RE = re.compile(
     r"(?P<pct>\s?%)?"
     r"(?P<ord>-(?=[^\W\d_]|\s|$))?"
     r"(?P<suf>[^\W\d_]*)"
-    # "5 ta" ham "beshta" deb o'qiladi
-    r"(?P<ta>(?<=\d)\s+(?:ta|tadan|tasi|taga|tani|tagacha|tacha)(?![^\W\d_]))?"
+    # "5 ta" ham "beshta", "8 ga" ham "sakkizga" deb o'qiladi
+    r"(?P<spaced>(?<=\d)\s+(?:" + _SPACED_SUFFIXES + r")(?![^\W\d_]))?"
 )
+
+
+def _attach(words: str, suffix: str) -> str:
+    """Qo'shimchani songa qo'shadi: ``qirq`` + ``ga`` -> ``qirqqa``, ``ellik`` + ``gacha`` -> ``ellikkacha``."""
+    if suffix[:1].lower() == "g" and words[-1:] in ("k", "q"):
+        suffix = words[-1] + suffix[1:]
+    return words + suffix
 
 
 def _expand_match(m: re.Match[str]) -> str:
@@ -153,13 +166,13 @@ def _expand_match(m: re.Match[str]) -> str:
         words = number_to_words(value)
     if m.group("pct"):
         words += " foiz"
-    suffix = m.group("suf") or (m.group("ta") or "").strip()
+    suffix = m.group("suf") or (m.group("spaced") or "").strip()
     if m.group("ord"):
         # "25-noyabr" -> "yigirma beshinchi noyabr"
         return words + (" " + suffix if suffix else "")
     if suffix.lower().startswith("ta") and (words == "bir" or words.endswith(" bir")):
         words = words[:-3] + "bit"  # 1ta -> bitta, 21ta -> yigirma bitta
-    return words + suffix
+    return _attach(words, suffix)
 
 
 def expand_numbers(text: str, style: str = "unicode") -> str:

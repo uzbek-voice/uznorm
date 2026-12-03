@@ -37,6 +37,13 @@ def test_wer_canonical_numbers():
     ]
     assert len({normalize_for_wer(v) for v in same}) == 1
     assert normalize_for_wer("beshta") == normalize_for_wer("5 ta") == normalize_for_wer("besh ta")
+    # qo'shimcha raqamdan ajratib yozilsa ham, so'zga qo'shib yozilsa ham bir xil
+    for variants, expected in (
+        (["8 ga", "8ga", "sakkizga", "sakkiz ga"], "sakkizga"),
+        (["94 larga", "94larga", "toʻqson toʻrtlarga", "toʻqson toʻrt larga"], "toʻqson toʻrtlarga"),
+        (["40 ga", "qirqqa", "qirq ga"], "qirqqa"),
+    ):
+        assert {normalize_for_wer(v) for v in variants} == {expected}
     assert normalize_for_wer("bir ming") == normalize_for_wer("ming") == "ming"
     # oddiy so'zlar o'zgarmaydi
     assert normalize_for_wer("bir kishi ming rahmat dedi") == "bir kishi ming rahmat dedi"

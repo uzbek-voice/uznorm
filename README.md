@@ -72,6 +72,7 @@ O'zbekcha matn ichidagi ruscha so'zlar ham shu qoidalar bilan lotinga o'tkazilad
 * `100` → `yuz`, `1000` → `ming` (`explicit_one=True` bo'lsa `bir yuz`, `bir ming`)
 * `15 000` va `15.000` — ming ajratuvchi; `3,5` va `3.5` — o'nli kasr (`uch butun oʻndan besh`)
 * `25-noyabr` → tartib son, `5ta` → `beshta`, `1ta` → `bitta`, `50%` → `ellik foiz`
+* Raqamdan keyin bo'sh joy bilan yozilgan qo'shimcha songa qo'shiladi: `8 ga` va `8ga` → `sakkizga`, `94 larga` → `toʻqson toʻrtlarga`, `40 ga` → `qirqqa`. Shuning uchun WER'da `8 ga` va `sakkizga` bir xil hisoblanadi
 
 ### ITN cheklovlari (v0.1)
 
